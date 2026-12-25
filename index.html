@@ -1,32 +1,412 @@
-<!DOCTYPE NETSCAPE-Bookmark-file-1>
-<!-- This is an automatically generated file.
-     It will be read and overwritten.
-     DO NOT EDIT! -->
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
-<TITLE>Bookmarks</TITLE>
-<H1>Bookmarks</H1>
-<DL><p>
-    <DT><H3>CodeInte GitHub Pages</H3>
-    <DL><p>
-        <DT><H3>Learning &amp; Reading</H3>
-        <DL><p>
-            <DT><A HREF="https://codeinte.github.io/ebook/">ebook — Generic ebook reader</A>
-            <DT><A HREF="https://codeinte.github.io/story/">story — Interactive story web app</A>
-            <DT><A HREF="https://codeinte.github.io/Laskompis/">Laskompis — Klass 1 reading material</A>
-            <DT><A HREF="https://codeinte.github.io/Triumf/">Triumf — Magiska Matteäventyret</A>
-            <DT><A HREF="https://codeinte.github.io/matte/">matte — Matte äventyret</A>
-            <DT><A HREF="https://codeinte.github.io/mathfun/">mathfun — Fun math practice</A>
-            <DT><A HREF="https://codeinte.github.io/Svenska/">Svenska — Learn Swedish</A>
-        </DL><p>
-        <DT><H3>Tools &amp; Utilities</H3>
-        <DL><p>
-            <DT><A HREF="https://codeinte.github.io/MarkdownPlus/">MarkdownPlus — Smart markdown viewer/editor</A>
-            <DT><A HREF="https://codeinte.github.io/Arbetstidsplanering/">Arbetstidsplanering — Work-time planning</A>
-            <DT><A HREF="https://codeinte.github.io/CarInspect/">CarInspect — Car inspection checklist</A>
-        </DL><p>
-        <DT><H3>Interactive / OSINT</H3>
-        <DL><p>
-            <DT><A HREF="https://codeinte.github.io/godseye/">godseye — Geospatial OSINT globe</A>
-        </DL><p>
-    </DL><p>
-</DL><p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeInte — Project Hub & Bookmarks</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #243247;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-contrast: #0f172a;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --badge-learning: #34d399;
+      --badge-tools: #a78bfa;
+      --badge-explore: #fbbf24;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --badge-learning: #059669;
+      --badge-tools: #7c3aed;
+      --badge-explore: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    header h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+
+    #search {
+      flex: 1 1 260px;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    #search:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .emoji {
+      font-size: 2.75rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .tag-learning { background: rgba(52, 211, 153, 0.16); color: var(--badge-learning); }
+    .tag-tools    { background: rgba(167, 139, 250, 0.16); color: var(--badge-tools); }
+    .tag-explore  { background: rgba(251, 191, 36, 0.16); color: var(--badge-explore); }
+
+    .card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .theme-toggle {
+        position: static;
+        margin-bottom: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+        ☀️ Light Mode
+      </button>
+      <h1>⚡ CodeInte Bookmarks</h1>
+      <p>Big-button bookmarks for all live GitHub Pages apps, kids' learning toys, and utilities.</p>
+    </header>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="🔍 Search bookmarks..." aria-label="Search bookmarks" />
+      <div class="filters" role="group" aria-label="Category filters">
+        <button class="filter-btn active" data-category="all">All (11)</button>
+        <button class="filter-btn" data-category="learning">📚 Learning</button>
+        <button class="filter-btn" data-category="tools">🛠️ Tools</button>
+        <button class="filter-btn" data-category="explore">🌍 Explore</button>
+      </div>
+    </div>
+
+    <main class="grid" id="bookmark-grid">
+      <p class="empty" id="empty-state">No bookmarks match your search.</p>
+    </main>
+
+    <footer>
+      <p>Hosted by <a href="https://github.com/CodeInte" target="_blank" rel="noopener">CodeInte on GitHub</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const USERNAME = "codeinte";
+    const REPO_OWNER = "CodeInte";
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+
+    function getPreferredTheme() {
+      const saved = localStorage.getItem("codeinte-theme");
+      if (saved === "light" || saved === "dark") return saved;
+      return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+
+    function applyTheme(theme) {
+      if (theme === "light") {
+        root.setAttribute("data-theme", "light");
+        themeToggle.textContent = "🌙 Dark Mode";
+        themeToggle.setAttribute("aria-pressed", "true");
+      } else {
+        root.removeAttribute("data-theme");
+        themeToggle.textContent = "☀️ Light Mode";
+        themeToggle.setAttribute("aria-pressed", "false");
+      }
+      localStorage.setItem("codeinte-theme", theme);
+    }
+
+    applyTheme(getPreferredTheme());
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+
+    const repos = [
+      { name: "ebook", title: "ebook", emoji: "📖", desc: "Clean ebook reader.", category: "learning", label: "Learning" },
+      { name: "story", title: "story", emoji: "🎭", desc: "Interactive stories.", category: "learning", label: "Learning" },
+      { name: "Laskompis", title: "Laskompis", emoji: "🦉", desc: "Klass 1 reading buddy.", category: "learning", label: "Learning" },
+      { name: "Triumf", title: "Triumf", emoji: "🧙‍♂️", desc: "Magic math adventure.", category: "learning", label: "Learning" },
+      { name: "matte", title: "matte", emoji: "🧮", desc: "Swedish math drills.", category: "learning", label: "Learning" },
+      { name: "mathfun", title: "mathfun", emoji: "🎲", desc: "Playful math games.", category: "learning", label: "Learning" },
+      { name: "Svenska", title: "Svenska", emoji: "🇸🇪", desc: "Fun Swedish practice.", category: "learning", label: "Learning" },
+      { name: "MarkdownPlus", title: "MarkdownPlus", emoji: "✍️", desc: "Smart markdown editor.", category: "tools", label: "Tools" },
+      { name: "Arbetstidsplanering", title: "WorkPlanner", emoji: "🗓️", desc: "Work-time planner.", category: "tools", label: "Tools" },
+      { name: "CarInspect", title: "CarInspect", emoji: "🚗", desc: "Car inspection list.", category: "tools", label: "Tools" },
+      { name: "godseye", title: "godseye", emoji: "🛰️", desc: "Live OSINT globe HUD.", category: "explore", label: "Explore" }
+    ];
+
+    const grid = document.getElementById("bookmark-grid");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    let activeCategory = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.querySelectorAll(".card").forEach(el => el.remove());
+
+      const filtered = repos.filter(repo => {
+        const matchCat = activeCategory === "all" || repo.category === activeCategory;
+        const matchQuery =
+          !q ||
+          repo.title.toLowerCase().includes(q) ||
+          repo.name.toLowerCase().includes(q) ||
+          repo.desc.toLowerCase().includes(q) ||
+          repo.label.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      emptyState.style.display = filtered.length ? "none" : "block";
+
+      filtered.forEach(repo => {
+        const pagesUrl = `https://${USERNAME}.github.io/${repo.name}/`;
+        const repoUrl = `https://github.com/${REPO_OWNER}/${repo.name}`;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="emoji" aria-hidden="true">${repo.emoji}</span>
+              <span class="tag tag-${repo.category}">${repo.label}</span>
+            </div>
+            <h2>${repo.title}</h2>
+            <p>${repo.desc}</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="${pagesUrl}" target="_blank" rel="noopener">Open</a>
+            <a class="btn btn-secondary" href="${repoUrl}" target="_blank" rel="noopener">Code</a>
+          </div>
+        `;
+        grid.insertBefore(card, emptyState);
+      });
+    }
+
+    searchInput.addEventListener("input", render);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
